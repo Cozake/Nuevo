@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎵 Code with Billie Eilish - 15 Músicas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="hud">
+        <div class="hud-item"><span style="font-size:1.1rem">🎵</span><div><div class="label">Nível</div><div class="val" id="hudLevel">1</div></div></div>
+        <div class="hud-item"><div class="xp-bar-wrap"><div class="xp-bar" id="hudXpBar"></div></div><div><div class="label">XP</div><div class="val" id="hudXp">0/1000</div></div></div>
+        <div class="hud-item"><span style="font-size:1.1rem">🏆</span><div><div class="label">Conquistas</div><div class="val" id="hudAch">0/7</div></div></div>
+        <div class="hud-item"><span style="font-size:1.1rem">✅</span><div><div class="label">Músicas</div><div class="val" id="hudTracks">0/15</div></div></div>
+        <div class="hud-item"><span style="font-size:1.1rem">🎹</span><div><div class="label">Composições</div><div class="val" id="hudCompositions">0</div></div></div>
+    </div>
+
+    <header>
+        <h1>🎵 CODE WITH BILLIE EILISH</h1>
+        <p>Aprenda programação ao ritmo das músicas — cada track vira um instrumento musical</p>
+    </header>
+
+    <div class="section-title">📌 Seu Mural de Músicas<span>Clique para aprender e desbloquear instrumentos</span></div>
+    <div class="postit-grid" id="postitGrid"></div>
+
+    <div class="section-title">🎹 Compositor Musical<span>Use músicas como instrumentos para criar código</span></div>
+    <div class="composer-section">
+        <div class="composer-wrap">
+            <h3 class="composer-title">🎼 Sua Estação de Composição</h3>
+            <p class="composer-desc">Cada música completada vira um instrumento de código!</p>
+            <div class="track-slots" id="trackSlots"></div>
+            <div class="visualizer" id="visualizer"></div>
+            <div class="composer-controls">
+                <button class="btn-composer" id="btnCompose">🎵 Compor Código</button>
+                <button class="btn-composer secondary" id="btnPlayComposition">▶ Tocar</button>
+                <button class="btn-composer secondary" id="btnClearComposition">🗑️ Limpar</button>
+            </div>
+            <div style="margin-top:20px;text-align:center;color:var(--text-dim);font-size:0.8rem" id="compositionStatus">Selecione músicas completadas</div>
+        </div>
+    </div>
+
+    <div class="section-title">🏆 Conquistas<span>Desbloqueie completando músicas</span></div>
+    <div class="achievements-grid" id="achievementsGrid"></div>
+
+    <div class="section-title">🗺️ Roadmap<span>Seu caminho</span></div>
+    <div class="roadmap" id="roadmap"></div>
+
+    <div class="section-title">💻 Code Playground<span>Escreva e teste código</span></div>
+    <div class="playground">
+        <div class="playground-wrap">
+            <div class="playground-tabs">
+                <button class="active" data-tab="html">HTML</button>
+                <button data-tab="css">CSS</button>
+                <button data-tab="js">JS</button>
+            </div>
+            <div class="playground-editors">
+                <textarea class="active" id="edHtml" data-tab="html"><!DOCTYPE html>
+<html><head><style>
+body{background:#1a1a2e;color:#39ff14;font-family:monospace;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}
+.box{border:2px solid #39ff14;border-radius:12px;padding:30px;text-align:center;box-shadow:0 0 20px rgba(57,255,20,0.3)}
+button{background:#39ff14;color:#000;border:none;padding:10px 24px;border-radius:8px;cursor:pointer;margin-top:10px}
+</style></head><body>
+<div class="box">
+<h1>🎵 Billie!</h1>
+<button onclick="msg()">Clique</button>
+<div id="out" style="margin-top:14px"></div>
+</div>
+<script>
+function msg(){
+const m=["Ocean Eyes 🌊","Bad Guy 😈","CHIHIRO ✨"];
+document.getElementById('out').textContent=m[Math.floor(Math.random()*m.length)];
+}
+</script>
+</body></html></textarea>
+                <textarea id="edCss" data-tab="css">/* CSS embutido no HTML */</textarea>
+                <textarea id="edJs" data-tab="js">// JS embutido no HTML */</textarea>
+            </div>
+            <div class="playground-bottom">
+                <button class="run-btn" id="runBtn">▶ Executar</button>
+            </div>
+            <iframe class="preview-frame" id="previewFrame"></iframe>
+        </div>
+    </div>
+
+    <footer>
+        <p>Made with 💚 & ♫ Billie Eilish<br>
+        <a href="https://freecodecamp.org" target="_blank">FreeCodeCamp</a> ·
+        <a href="https://roadmap.sh" target="_blank">Roadmap</a> ·
+        <a href="https://developer.mozilla.org" target="_blank">MDN</a></p>
+        <p style="margin-top:10px;opacity:.5">⬆️⬆️⬇️⬇️⬅️➡️⬅️➡️BA</p>
+    </footer>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <button class="modal-close" id="modalClose">×</button>
+            <h2 id="modalTitle"></h2>
+            <p class="modal-sub" id="modalSub"></p>
+            <div class="content" id="modalContent"></div>
+            <div class="modal-actions" id="modalActions"></div>
+        </div>
+    </div>
+
+    <div class="notif" id="notif">
+        <h4 id="notifTitle">🎉</h4>
+        <p id="notifMsg"></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
